@@ -54,6 +54,8 @@ jobs:
       - name: Install the locked dependencies from composer.lock
         run: composer install
         if: matrix.dependencies == 'locked'
+      - name: Check Symfony requirements
+        run: vendor/bin/requirements-checker
       - name: Set up database schema
         run: mysql --host 127.0.0.1 --port ${{ job.services.mysql.ports['3306'] }} -u${{ env.DB_USERNAME }} -p${{ env.DB_PASSWORD }} ${{ env.DB_DATABASE }} < vendor/phplist/core/resources/Database/Schema.sql
       - name: Validating composer.json
