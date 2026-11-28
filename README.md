@@ -125,23 +125,20 @@ For running the application in development mode using the built-in PHP server,
 use this command:
 
 ```bash
-bin/console server:run -d public/
+php -S 127.0.0.1:8000 -t public/
 ```
 
-The server will then listen on `http://127.0.0.1:8000` (or, if port 8000 is
-already in use, on the next free port after 8000).
-
-You can stop the server with CTRL + C.
+The server will then listen on `http://127.0.0.1:8000`. You can stop it with
+CTRL + C.
 
 ### Testing
 
 To run the server in testing mode (which normally will only be needed for the
-automated tests, provide the `--env` option:
+automated tests), set `APP_ENV`:
 
 ```bash
-bin/console server:run -d public/ --env=test
+APP_ENV=test php -S 127.0.0.1:8000 -t public/
 ```
-
 
 ### Routes provided by modules
 
@@ -176,16 +173,17 @@ This copies the pre-built bundle already shipped in
 
 ## Creating a .tar.gz package of this distribution
 
-These are the steps to create a package for version 4.0.x-dev with the file
-name `phplist-base-distribution-4.0.x-dev.tar.gz`:
+To create a package for a version (default: `4.0.x-dev`), e.g. with the file
+name `phplist-base-distribution-4.0.x-dev.tar.gz`, run:
 
 ```bash
-composer create-project phplist/base-distribution phplist 4.0.x-dev --prefer-dist --no-dev -s dev
-tar -cvzf phplist-base-distribution-4.0.x-dev.tar.gz phplist
+scripts/create-package.sh 4.0.x-dev [output-dir]
 ```
 
-These steps assume that `tar` and `composer` are installed on your machine, and that `composer` is [in your path](https://getcomposer.org/doc/00-intro.md#globally)
-(and that it is named `composer`, not `composer.phar`).
+The script runs `composer create-project --no-dev` in a temporary directory and
+packs the result, leaving out `var/cache` and `var/logs`. It does not need
+database credentials. It requires `tar` and `composer` (named `composer`,
+not `composer.phar`) in your path.
 
 
 ## Contributing to this package
