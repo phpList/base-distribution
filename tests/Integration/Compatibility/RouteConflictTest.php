@@ -45,7 +45,11 @@ class RouteConflictTest extends KernelTestCase
             }
         }
 
-        self::assertSame([], $conflicts, "Conflicting routes (the first one shadows the others):\n" . implode("\n", $conflicts));
+        self::assertSame(
+            [],
+            $conflicts,
+            "Conflicting routes (the first one shadows the others):\n" . implode("\n", $conflicts)
+        );
     }
 
     public function testNoRouteHasBeenReplacedByARouteWithTheSameName(): void
@@ -75,7 +79,12 @@ class RouteConflictTest extends KernelTestCase
                 }
             }
             if ($loaded < $declared) {
-                $missing[$parts[0]] = sprintf('%s declares %d routes, but only %d are loaded', $parts[0], $declared, $loaded);
+                $missing[$parts[0]] = sprintf(
+                    '%s declares %d routes, but only %d are loaded',
+                    $parts[0],
+                    $declared,
+                    $loaded
+                );
             }
         }
 
