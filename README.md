@@ -198,6 +198,13 @@ By participating in this project and its community, you are expected to uphold
 this code.
 
 
+### TODO
+
+- Set `"minimum-stability": "dev"` in `composer.json`, so that the already configured `"prefer-stable": true` takes
+  effect (stable releases are preferred, but the `dev-dev` phpList packages stay installable without `-s dev`).
+  Check first what this changes for `composer update` and `composer create-project`.
+
+
 ## Docker deployment
 
 The project includes a Docker setup to run phpList with Apache and MySQL.

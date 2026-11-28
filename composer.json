@@ -133,6 +133,8 @@
         "allow-plugins": {
             "php-http/discovery": true
         },
+        "preferred-install": "dist",
         "process-timeout": 600
-    }
+    },
+    "prefer-stable": true
 }
