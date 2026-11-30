@@ -1,6 +1,7 @@
 services:
   app:
     # todo: change to phplist dockerhub
+    build: .
     image: tatevikg1/phplist4:test
     container_name: base-distribution-app
     ports:
