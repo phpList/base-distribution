@@ -43,6 +43,7 @@ See the [installation guide](docs/installation.md) for the details (e.g. how to 
 - [Installation](docs/installation.md)
 - [Web server and local development](docs/web-server.md): Apache in production, the built-in PHP server
 - [Docker](docs/docker.md): running phpList with the provided Docker setup
+- [Load testing](docs/load-testing.md): testing mail sending under load with Mailpit and Toxiproxy
 - [Deployment with Deployer](docs/deployment.md): atomic releases and rollbacks on servers without Docker
 - [Packaging](docs/packaging.md): creating a `.tar.gz` package
 - [Composer scripts](docs/composer-scripts.md)

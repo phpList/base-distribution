@@ -110,11 +110,46 @@ services:
       start_period: 30s
     networks: [appnet]
 
+  # --- Load testing (opt-in): `docker compose --profile loadtest up -d mailpit toxiproxy` ---
+  # Mailpit is a catch-all SMTP sink with a web UI/API; Toxiproxy sits in front of it so latency and
+  # connection resets can be injected (see docker/loadtest/toxics.sh). To make the app send through it,
+  # also pass -f docker-compose.loadtest.yml. The UI/API/proxy ports are published on loopback only.
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: base-distribution-mailpit
+    profiles: [loadtest]
+    environment:
+      # Mailpit prunes to 500 messages by default, which would silently skew a load test.
+      MP_MAX_MESSAGES: 5000000
+      MP_DATABASE: /data/mailpit.db
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    ports:
+      - "127.0.0.1:8025:8025" # web UI + API
+      - "127.0.0.1:1025:1025" # direct SMTP (bypasses Toxiproxy: baseline runs)
+    volumes:
+      - mailpit_data:/data
+    networks: [appnet]
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:latest
+    container_name: base-distribution-toxiproxy
+    profiles: [loadtest]
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    depends_on: [mailpit]
+    ports:
+      - "127.0.0.1:8474:8474" # Toxiproxy control API
+      - "127.0.0.1:2525:2525" # SMTP via Toxiproxy (toxics applied)
+    volumes:
+      - ./docker/loadtest/toxiproxy.json:/config/toxiproxy.json:ro
+    networks: [appnet]
+
 volumes:
   db_data:
   pg_data:
   db_data_docker:
   es_data:
+  mailpit_data:
 
 networks:
   appnet:

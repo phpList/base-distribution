@@ -1,0 +1,7 @@
+# Override that points the app's mailer at Mailpit through Toxiproxy.
+#   docker compose -f docker-compose.yml -f docker-compose.loadtest.yml --profile loadtest up -d
+# For a baseline without injected faults, use smtp://mailpit:1025 instead.
+services:
+  app:
+    environment:
+      MAILER_DSN: ${LOADTEST_MAILER_DSN:-smtp://toxiproxy:2525}
