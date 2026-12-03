@@ -61,8 +61,11 @@ php bin/console messenger:consume async_email -vv --time-limit=3600 --memory-lim
 
 For a single foreground process instead of workers: `php bin/console phplist:send-campaigns -c <campaign id>`.
 
-phpList's own throttling (batch size, domain throttle) limits sending speed on purpose. Check these settings before
-concluding that something is a bottleneck.
+phpList's own throttling limits sending speed on purpose: the defaults (`MAILQUEUE_THROTTLE=5`, batch size 5 per 5 s, 600 s
+max process time) allow only ~0.2 msg/s, so a 1,000-subscriber run sends ~118 mails per 10-minute run. The load-test override
+sets throttle, batch size and batch period to `0` and the max process time to 3600 s. Set `LOADTEST_MAILQUEUE_THROTTLE`,
+`LOADTEST_MAILQUEUE_BATCH_SIZE`, `LOADTEST_MAILQUEUE_BATCH_PERIOD` or `LOADTEST_MAX_PROCESS_TIME` to test with throttling on.
+Check these settings before concluding that something is a bottleneck.
 
 ## 4. Inject faults
 

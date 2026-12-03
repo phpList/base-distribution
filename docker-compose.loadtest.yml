@@ -1,7 +1,13 @@
-# Override that points the app's mailer at Mailpit through Toxiproxy.
+# Override that points the app's mailer at Mailpit through Toxiproxy and disables phpList's own sending throttles
+# (the defaults MAILQUEUE_THROTTLE=5 / BATCH_SIZE=5 / BATCH_PERIOD=5 cap sending at ~0.2 msg/s).
 #   docker compose -f docker-compose.yml -f docker-compose.loadtest.yml --profile loadtest up -d
 # For a baseline without injected faults, use smtp://mailpit:1025 instead.
 services:
   app:
     environment:
       MAILER_DSN: ${LOADTEST_MAILER_DSN:-smtp://toxiproxy:2525}
+      # Override with e.g. LOADTEST_MAILQUEUE_THROTTLE=1 to test with throttling on.
+      MAILQUEUE_THROTTLE: ${LOADTEST_MAILQUEUE_THROTTLE:-0}
+      MAILQUEUE_BATCH_SIZE: ${LOADTEST_MAILQUEUE_BATCH_SIZE:-0}
+      MAILQUEUE_BATCH_PERIOD: ${LOADTEST_MAILQUEUE_BATCH_PERIOD:-0}
+      MESSAGING_MAX_PROCESS_TIME: ${LOADTEST_MAX_PROCESS_TIME:-3600}

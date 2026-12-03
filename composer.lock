@@ -4062,12 +4062,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpList/core.git",
-                "reference": "68332e5bb4e4ed3fbe47d85d16a8466502ec97de"
+                "reference": "dba35f38aa1d2e95658e9c7d53773c471c913c1f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpList/core/zipball/68332e5bb4e4ed3fbe47d85d16a8466502ec97de",
-                "reference": "68332e5bb4e4ed3fbe47d85d16a8466502ec97de",
+                "url": "https://api.github.com/repos/phpList/core/zipball/dba35f38aa1d2e95658e9c7d53773c471c913c1f",
+                "reference": "dba35f38aa1d2e95658e9c7d53773c471c913c1f",
                 "shasum": ""
             },
             "require": {
@@ -4216,7 +4216,7 @@
                 "source": "https://github.com/phpList/core",
                 "wiki": "https://github.com/phpList/core/wiki"
             },
-            "time": "2026-11-30T06:09:33+00:00"
+            "time": "2026-12-03T10:16:06+00:00"
         },
         {
             "name": "phplist/phplist-lan-texts",
