@@ -1,0 +1,11 @@
+# Runs the app from local checkouts of phplist/core, phplist/rest-api and the rss bundle instead of the copies
+# baked into the image, so edits there take effect immediately (no rebuild). Mirrors the symlinks created by
+# the phplist-update skill. Combine with the other files, e.g.:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml -f docker-compose.loadtest.yml --profile loadtest up -d
+services:
+  app:
+    volumes:
+      - ${LOCAL_CORE_PATH:-../core}:/var/www/html/vendor/phplist/core
+      - ${LOCAL_REST_API_PATH:-../rest-api}:/var/www/html/vendor/phplist/rest-api
+      - ${LOCAL_RSS_BUNDLE_PATH:-../rss-bundle}:/var/www/html/vendor/tatevikgr/rss-feed

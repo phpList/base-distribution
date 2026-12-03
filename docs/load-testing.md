@@ -79,8 +79,18 @@ docker/loadtest/toxics.sh status          # show active toxics
 docker/loadtest/toxics.sh off             # remove all toxics
 ```
 
-With resets enabled, expect failed sends. Messenger retries them (3 retries, exponential back-off), and anything
-that still fails ends up in the `failed` queue.
+With resets enabled, expect failed sends. The campaign handler sends each mail synchronously, inside the loop that
+walks the recipients, so a failed send is not a Messenger retry and never reaches the `failed` queue (only the
+`CampaignProcessorMessage` itself goes through the retry strategy). As in phpList3, the recipient is logged
+(`Failed to send to: <id>`) and set back to `todo`, and a campaign with failed sends is not marked `sent`: it is
+requeued (embargo one minute ahead, or `requeueInterval`) and the next `phplist:process-queue` run retries only the
+recipients that are still `todo`. Delivery is therefore at-least-once: a reset after Mailpit accepted the mail still
+counts as a failure, so that recipient gets the mail twice. Compare `usermessage` rows with Mailpit's total and unique
+recipients to count the duplicates (with 30 % resets, 600 recipients: 7 failures, all delivered after one retry round,
+3 of them duplicates).
+
+Because the sends are synchronous, extra `messenger:consume` workers do not speed up a single campaign, and latency
+adds up per mail (50-200 ms per SMTP read/write made 600 mails take about 330 s instead of 48 s).
 
 ## 5. What to measure
 
