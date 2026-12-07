@@ -161,6 +161,20 @@ services:
       - "127.0.0.1:3110:3110" # POP3
     networks: [appnet]
 
+  # Dovecot is the realistic bounce mailbox (GreenMail's IMAP FETCH costs ~44 ms per message, which hid the code's
+  # own cost). IMAP only; deliver with make-bounces.py --imap 127.0.0.1:3144. Any user, password "bounce".
+  dovecot:
+    image: dovecot/dovecot:2.3-latest
+    container_name: base-distribution-dovecot
+    profiles: [loadtest]
+    volumes:
+      - ./docker/loadtest/dovecot.conf:/etc/dovecot/dovecot.conf:ro
+    tmpfs:
+      - /srv/vmail:uid=1000,gid=1000,mode=0755
+    ports:
+      - "127.0.0.1:3144:143"
+    networks: [appnet]
+
 volumes:
   db_data:
   pg_data:
