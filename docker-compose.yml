@@ -144,6 +144,23 @@ services:
       - ./docker/loadtest/toxiproxy.json:/config/toxiproxy.json:ro
     networks: [appnet]
 
+  # GreenMail is the bounce mailbox for bounce load tests: deliver DSN mails over SMTP (3025), the app reads
+  # them over IMAP (3143, what phplist:bounces:process --protocol=pop opens). Auth is off and mailboxes are
+  # created on first delivery. Used with docker-compose.loadtest.yml (BOUNCE_IMAP_* point at it).
+  greenmail:
+    image: greenmail/standalone:latest
+    container_name: base-distribution-greenmail
+    profiles: [loadtest]
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.all -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled
+        -Dgreenmail.verbose
+    ports:
+      - "127.0.0.1:3025:3025" # SMTP: deliver bounces here
+      - "127.0.0.1:3143:3143" # IMAP
+      - "127.0.0.1:3110:3110" # POP3
+    networks: [appnet]
+
 volumes:
   db_data:
   pg_data:
