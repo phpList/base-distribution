@@ -4062,12 +4062,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpList/core.git",
-                "reference": "dba35f38aa1d2e95658e9c7d53773c471c913c1f"
+                "reference": "ff2b4e87332071f1a8efc6a2af312059ecb74da8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpList/core/zipball/dba35f38aa1d2e95658e9c7d53773c471c913c1f",
-                "reference": "dba35f38aa1d2e95658e9c7d53773c471c913c1f",
+                "url": "https://api.github.com/repos/phpList/core/zipball/ff2b4e87332071f1a8efc6a2af312059ecb74da8",
+                "reference": "ff2b4e87332071f1a8efc6a2af312059ecb74da8",
                 "shasum": ""
             },
             "require": {
@@ -4216,7 +4216,7 @@
                 "source": "https://github.com/phpList/core",
                 "wiki": "https://github.com/phpList/core/wiki"
             },
-            "time": "2026-12-03T10:16:06+00:00"
+            "time": "2026-12-07T07:48:32+00:00"
         },
         {
             "name": "phplist/phplist-lan-texts",
@@ -13093,12 +13093,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/TatevikGr/rss-bundle.git",
-                "reference": "b58be6f98c391247567a49998dba569734924111"
+                "reference": "ef5c275770d242188511798e53bab39b7ca7d75d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/TatevikGr/rss-bundle/zipball/b58be6f98c391247567a49998dba569734924111",
-                "reference": "b58be6f98c391247567a49998dba569734924111",
+                "url": "https://api.github.com/repos/TatevikGr/rss-bundle/zipball/ef5c275770d242188511798e53bab39b7ca7d75d",
+                "reference": "ef5c275770d242188511798e53bab39b7ca7d75d",
                 "shasum": ""
             },
             "require": {
@@ -13158,7 +13158,7 @@
                 "source": "https://github.com/TatevikGr/rss-bundle/tree/main",
                 "issues": "https://github.com/TatevikGr/rss-bundle/issues"
             },
-            "time": "2026-11-23T10:49:01+00:00"
+            "time": "2026-12-07T07:56:44+00:00"
         },
         {
             "name": "theseer/tokenizer",
