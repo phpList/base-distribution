@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3d370ec6dd7145923b4ddf02b49f4c0f",
+    "content-hash": "f511d46baf3eeee297360277f494ddf2",
     "packages": [
         {
             "name": "async-aws/core",
@@ -4057,7 +4057,7 @@
         },
         {
             "name": "phplist/core",
-            "version": "dev-main",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpList/core.git",
@@ -4141,7 +4141,6 @@
                 "phplist/web-frontend": "dev-main",
                 "tatevikgr/rss-feed": "dev-main"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "extra": {
                 "branch-alias": {
@@ -4260,16 +4259,16 @@
         },
         {
             "name": "phplist/rest-api",
-            "version": "dev-main",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpList/rest-api.git",
-                "reference": "594605fc9e07479c947979f145e118238293e6dd"
+                "reference": "5066d997b1d85c36c9e86fe64aafc7bad8e1a49a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpList/rest-api/zipball/594605fc9e07479c947979f145e118238293e6dd",
-                "reference": "594605fc9e07479c947979f145e118238293e6dd",
+                "url": "https://api.github.com/repos/phpList/rest-api/zipball/5066d997b1d85c36c9e86fe64aafc7bad8e1a49a",
+                "reference": "5066d997b1d85c36c9e86fe64aafc7bad8e1a49a",
                 "shasum": ""
             },
             "require": {
@@ -4278,7 +4277,7 @@
                 "friendsofsymfony/rest-bundle": "*",
                 "nelmio/cors-bundle": "^2.4",
                 "php": "^8.2",
-                "phplist/core": "dev-main",
+                "phplist/core": "dev-dev",
                 "psr/simple-cache": "^3.0",
                 "symfony/expression-language": "^7.4",
                 "symfony/process": "^7.4",
@@ -4296,7 +4295,6 @@
                 "phpunit/phpunit": "^10.0",
                 "squizlabs/php_codesniffer": "^3.2.0"
             },
-            "default-branch": true,
             "type": "phplist-module",
             "extra": {
                 "phplist/core": {
@@ -4383,20 +4381,20 @@
                 "issues": "https://github.com/phpList/rest-api/issues",
                 "source": "https://github.com/phpList/rest-api"
             },
-            "time": "2026-12-07T11:32:05+00:00"
+            "time": "2026-12-07T11:44:34+00:00"
         },
         {
             "name": "phplist/web-frontend",
-            "version": "dev-main",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpList/web-frontend.git",
-                "reference": "d064d891e4d361a24215ff6fb3558ffb4bdc7bb5"
+                "reference": "84d9eb25a6ffcbdb534b06bac700b4cba30a4f7b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpList/web-frontend/zipball/d064d891e4d361a24215ff6fb3558ffb4bdc7bb5",
-                "reference": "d064d891e4d361a24215ff6fb3558ffb4bdc7bb5",
+                "url": "https://api.github.com/repos/phpList/web-frontend/zipball/84d9eb25a6ffcbdb534b06bac700b4cba30a4f7b",
+                "reference": "84d9eb25a6ffcbdb534b06bac700b4cba30a4f7b",
                 "shasum": ""
             },
             "require": {
@@ -4406,13 +4404,13 @@
                 "ext-libxml": "*",
                 "ext-simplexml": "*",
                 "php": "^8.2",
-                "phplist/core": "dev-main",
+                "phplist/core": "dev-dev",
                 "phplist/phplist-lan-texts": "^2021.05",
                 "psr/simple-cache": "^3.0",
                 "symfony/security-bundle": "^7.4",
                 "symfony/twig-bundle": "^7.4",
                 "symfony/webpack-encore-bundle": "^2.2",
-                "tatevikgr/rest-api-client": "dev-main"
+                "tatevikgr/rest-api-client": "dev-dev"
             },
             "require-dev": {
                 "bshaffer/phpunit-retry-annotations": "^0.3.0",
@@ -4427,7 +4425,6 @@
                 "symfony/panther": "*",
                 "symfony/process": "^7.4"
             },
-            "default-branch": true,
             "type": "phplist-module",
             "extra": {
                 "phplist/core": {
@@ -4498,7 +4495,7 @@
                 "issues": "https://github.com/phpList/web-frontend/issues",
                 "source": "https://github.com/phpList/web-frontend"
             },
-            "time": "2026-12-07T11:46:22+00:00"
+            "time": "2026-12-07T11:47:52+00:00"
         },
         {
             "name": "phpstan/phpdoc-parser",
@@ -13042,16 +13039,16 @@
         },
         {
             "name": "tatevikgr/rest-api-client",
-            "version": "dev-main",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/TatevikGr/phplist-api-client.git",
-                "reference": "e6f6411a65dc2964da252c4a999435f510b41df8"
+                "reference": "d32d2eba7583f2246f50d07af185997d88bf72f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/TatevikGr/phplist-api-client/zipball/e6f6411a65dc2964da252c4a999435f510b41df8",
-                "reference": "e6f6411a65dc2964da252c4a999435f510b41df8",
+                "url": "https://api.github.com/repos/TatevikGr/phplist-api-client/zipball/d32d2eba7583f2246f50d07af185997d88bf72f0",
+                "reference": "d32d2eba7583f2246f50d07af185997d88bf72f0",
                 "shasum": ""
             },
             "require": {
@@ -13065,7 +13062,6 @@
                 "phpunit/phpunit": "^10.0",
                 "squizlabs/php_codesniffer": "^3.2.0"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -13085,10 +13081,10 @@
             ],
             "description": "A PHP client for the phpList REST API",
             "support": {
-                "source": "https://github.com/TatevikGr/phplist-api-client/tree/main",
+                "source": "https://github.com/TatevikGr/phplist-api-client/tree/dev",
                 "issues": "https://github.com/TatevikGr/phplist-api-client/issues"
             },
-            "time": "2026-12-07T11:02:31+00:00"
+            "time": "2026-12-07T11:03:35+00:00"
         },
         {
             "name": "tatevikgr/rss-feed",
