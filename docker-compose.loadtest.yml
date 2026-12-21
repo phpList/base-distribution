@@ -11,3 +11,15 @@ services:
       MAILQUEUE_BATCH_SIZE: ${LOADTEST_MAILQUEUE_BATCH_SIZE:-0}
       MAILQUEUE_BATCH_PERIOD: ${LOADTEST_MAILQUEUE_BATCH_PERIOD:-0}
       MESSAGING_MAX_PROCESS_TIME: ${LOADTEST_MAX_PROCESS_TIME:-3600}
+      # Bounce mailbox: GreenMail over IMAP without TLS (see the greenmail service in docker-compose.yml).
+      BOUNCE_EMAIL: ${LOADTEST_BOUNCE_EMAIL:-bounce@example.test}
+      BOUNCE_IMAP_PASS: ${LOADTEST_BOUNCE_PASS:-bounce}
+      BOUNCE_IMAP_HOST: ${LOADTEST_BOUNCE_HOST:-dovecot}
+      # Flags go in the port like phplist3 ($bounce_mailbox_port = "110/pop3/notls"): GreenMail offers STARTTLS with a
+      # self-signed cert, which c-client would otherwise try and fail.
+      BOUNCE_IMAP_PORT: ${LOADTEST_BOUNCE_PORT:-143/imap/notls}
+      BOUNCE_IMAP_ENCRYPTION: none
+      BOUNCE_IMAP_MAILBOX_NAME: INBOX
+      # Bounce thresholds for the threshold test (legacy requires unsubscribe <= blacklist).
+      BOUNCE_IMAP_UNSUBSCRIBE_THRESHOLD: ${LOADTEST_BOUNCE_UNSUB:-3}
+      BOUNCE_IMAP_BLACKLIST_THRESHOLD: ${LOADTEST_BOUNCE_BLACKLIST:-5}
