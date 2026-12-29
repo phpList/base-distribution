@@ -4264,12 +4264,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpList/rest-api.git",
-                "reference": "594605fc9e07479c947979f145e118238293e6dd"
+                "reference": "0085a1a462aaebbc715cb8a12e80d2e97d9be0d6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpList/rest-api/zipball/594605fc9e07479c947979f145e118238293e6dd",
-                "reference": "594605fc9e07479c947979f145e118238293e6dd",
+                "url": "https://api.github.com/repos/phpList/rest-api/zipball/0085a1a462aaebbc715cb8a12e80d2e97d9be0d6",
+                "reference": "0085a1a462aaebbc715cb8a12e80d2e97d9be0d6",
                 "shasum": ""
             },
             "require": {
@@ -4383,7 +4383,7 @@
                 "issues": "https://github.com/phpList/rest-api/issues",
                 "source": "https://github.com/phpList/rest-api"
             },
-            "time": "2026-12-07T11:32:05+00:00"
+            "time": "2026-12-21T11:09:24+00:00"
         },
         {
             "name": "phplist/web-frontend",
@@ -4391,12 +4391,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpList/web-frontend.git",
-                "reference": "d064d891e4d361a24215ff6fb3558ffb4bdc7bb5"
+                "reference": "5e66494ad7e3c314e37008f9762e83abce634ce1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpList/web-frontend/zipball/d064d891e4d361a24215ff6fb3558ffb4bdc7bb5",
-                "reference": "d064d891e4d361a24215ff6fb3558ffb4bdc7bb5",
+                "url": "https://api.github.com/repos/phpList/web-frontend/zipball/5e66494ad7e3c314e37008f9762e83abce634ce1",
+                "reference": "5e66494ad7e3c314e37008f9762e83abce634ce1",
                 "shasum": ""
             },
             "require": {
@@ -4498,7 +4498,7 @@
                 "issues": "https://github.com/phpList/web-frontend/issues",
                 "source": "https://github.com/phpList/web-frontend"
             },
-            "time": "2026-12-07T11:46:22+00:00"
+            "time": "2026-12-21T11:10:33+00:00"
         },
         {
             "name": "phpstan/phpdoc-parser",
@@ -13046,12 +13046,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/TatevikGr/phplist-api-client.git",
-                "reference": "e6f6411a65dc2964da252c4a999435f510b41df8"
+                "reference": "823c27e60aee2151def2d6fb0f105e48e5deb104"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/TatevikGr/phplist-api-client/zipball/e6f6411a65dc2964da252c4a999435f510b41df8",
-                "reference": "e6f6411a65dc2964da252c4a999435f510b41df8",
+                "url": "https://api.github.com/repos/TatevikGr/phplist-api-client/zipball/823c27e60aee2151def2d6fb0f105e48e5deb104",
+                "reference": "823c27e60aee2151def2d6fb0f105e48e5deb104",
                 "shasum": ""
             },
             "require": {
@@ -13088,7 +13088,7 @@
                 "source": "https://github.com/TatevikGr/phplist-api-client/tree/main",
                 "issues": "https://github.com/TatevikGr/phplist-api-client/issues"
             },
-            "time": "2026-12-07T11:02:31+00:00"
+            "time": "2026-12-21T11:10:23+00:00"
         },
         {
             "name": "tatevikgr/rss-feed",
